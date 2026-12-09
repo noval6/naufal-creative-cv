@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naufal Creative CV</title>
+<meta name="claude:search" content="A six-slide interactive creative CV for a lifestyle and fashion content creator and affiliate analyst. Visitors page through full-screen slides by arrow keys, buttons or swipe, hover a skills list to reveal photos, open photos and analytics in a lightbox, filter work by type, scan a QR to watch on a phone and contact by WhatsApp or Instagram. Includes a wall of brand names worked with. Midnight, black and silver with an orange accent, wide black display type, like a fashion brand site or creator media kit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter+Tight:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE occasion: a creator's media kit with a fashion-brand finish, calm and confident
+   IDEA a premium brand site turned into a deck: wide black wordmark, full-bleed photo, statement paragraphs with bold keywords, rounded image cards
+   PICTURE his own photos and dashboards as large rounded cards; hover on skills reveals the matching photo under the cursor
+   COLOUR midnight #0c1220 and black slides alternate with cool silver #e4e6ea slides; white type; one orange #ff6a2b for numbers and calls to action
+   TYPE Archivo expanded 900 for the wordmark and figures, Inter Tight for statements and text
+   LAYOUT laptop: one full-screen slide at a time, statement on top, cards below; phone: slides stack and scroll */
+:root{--mid:#0c1220;--blk:#0a0a0b;--sil:#e4e6ea;--sil2:#c9ccd3;--wht:#f4f4f2;--ora:#ff6a2b;--mutl:#5a5f69;--mutd:#9ba2ae;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--mid);color:var(--wht);font:16px/1.55 "Inter Tight",Arial,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+img{max-width:100%;display:block}
+p,h1,h2,h3{margin:0}
+.wide{font-family:Archivo,Arial,sans-serif;font-stretch:125%;font-weight:900;letter-spacing:-.03em;line-height:.9}
+.deck{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:start;overflow-y:auto;position:relative;padding:104px clamp(20px,3vw,40px) 84px;display:flex;flex-direction:column;justify-content:safe center}
+.light{background:var(--sil);color:#111318}
+.black{background:var(--blk)}
+.midn{background:var(--mid)}
+.wrap{max-width:1360px;width:100%;margin:0 auto}
+.lbl{display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:14px}
+.lbl::before{content:"";width:11px;height:11px;border-radius:50%;border:1.5px dotted currentColor}
+.stmt{font-size:clamp(22px,2.35vw,36px);line-height:1.2;letter-spacing:-.015em;font-weight:400;max-width:30em}
+.stmt b{font-weight:700}
+.light .stmt b{color:#000}
+.stmt .o{color:var(--ora)}
+.w{display:inline-block;opacity:1}
+.go .w{animation:wd .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i) * 22ms)}
+@keyframes wd{from{opacity:0;transform:translateY(.4em)}}
+.mut{color:var(--mutd)}
+.light .mut{color:var(--mutl)}
+.card{position:relative;border-radius:18px;overflow:hidden;background:#1a2030;border:0;padding:0;display:block;width:100%;cursor:zoom-in}
+.light .card{background:var(--sil2)}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card:hover img{transform:scale(1.04)}
+.cap{position:absolute;left:10px;bottom:10px;right:10px;font-size:13px;line-height:1.35;color:#f4f4f2;background:rgba(8,10,16,.62);backdrop-filter:blur(8px);padding:8px 11px;border-radius:11px;text-align:left}
+.btn{display:inline-flex;align-items:center;gap:10px;border:1.5px solid currentColor;border-radius:999px;padding:11px 20px;font:inherit;font-weight:500;color:inherit;background:transparent;text-decoration:none;cursor:pointer;min-height:46px;white-space:nowrap;transition:background .25s,color .25s}
+.btn:hover{background:var(--wht);color:var(--blk);border-color:var(--wht)}
+.light .btn:hover{background:#111318;color:var(--sil);border-color:#111318}
+.btn.or{background:var(--ora);border-color:var(--ora);color:#160a03}
+.btn.or:hover{background:var(--wht);border-color:var(--wht)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--ora);outline-offset:3px}
+/* top */
+.top{position:fixed;top:0;left:0;right:0;z-index:10;pointer-events:none}
+.ticker{background:var(--ora);height:44px;overflow:hidden;pointer-events:auto}
+.ticker svg{display:block}
+.ln line,.ln circle{stroke:#160a03;stroke-width:1.8;stroke-linecap:round;fill:none}
+.ln .scr{fill:#f4f4f2;stroke:#160a03;stroke-width:1.5}
+.gr{stroke:#160a03;stroke-width:1;opacity:.2}
+.ln .rec{fill:#c8102e;stroke:none;animation:blink 1.2s steps(2) infinite}
+.clip{stroke:none}.c1{fill:var(--ora)}.c2{fill:#2a3550}
+.ln .ph{stroke:#c8102e;stroke-width:1;animation:ph 14s linear infinite}
+.lab{font-family:Archivo,Arial,sans-serif;font-stretch:125%;font-weight:800;font-size:10px;fill:#160a03;opacity:.35}
+.ht{fill:#f4f4f2;opacity:0}
+.walker{transform:translateX(var(--x2));animation:smx 14s linear infinite}
+.p-walk,.p-film,.p-post{opacity:0}
+.p-walk{animation:pw 14s linear infinite}.p-film{animation:pf 14s linear infinite}.p-edit{animation:pe 14s linear infinite}.p-post{animation:pp 14s linear infinite}
+.l1{animation:lf 14s linear infinite}.l2{animation:le 14s linear infinite}.l3{animation:lp 14s linear infinite}
+.ln .g1,.ln .g2{transform-origin:0 24px;animation:sw .45s ease-in-out infinite alternate}.ln .g2{animation-direction:alternate-reverse}
+.ln .a1,.ln .a2{transform-origin:0 15px;animation:sw .45s ease-in-out infinite alternate-reverse}.ln .a2{animation-direction:alternate}
+.type{animation:ty .3s ease-in-out infinite alternate}
+.h1{animation:hr 14s ease-out infinite}.h2{animation:hr2 14s ease-out infinite}
+@keyframes smx{0%{transform:translateX(var(--x0))}12%,30%{transform:translateX(var(--x1))}42%,60%{transform:translateX(var(--x2))}72%,90%{transform:translateX(var(--x3))}100%{transform:translateX(var(--x4))}}
+@keyframes pw{0%,11.9%{opacity:1}12%,29.9%{opacity:0}30%,41.9%{opacity:1}42%,59.9%{opacity:0}60%,71.9%{opacity:1}72%,89.9%{opacity:0}90%,100%{opacity:1}}
+@keyframes pf{0%,11.9%{opacity:0}12%,29.9%{opacity:1}30%,100%{opacity:0}}
+@keyframes pe{0%,41.9%{opacity:0}42%,59.9%{opacity:1}60%,100%{opacity:0}}
+@keyframes pp{0%,71.9%{opacity:0}72%,89.9%{opacity:1}90%,100%{opacity:0}}
+@keyframes lf{0%,11.9%{opacity:.35}12%,29.9%{opacity:1}30%,100%{opacity:.35}}
+@keyframes le{0%,41.9%{opacity:.35}42%,59.9%{opacity:1}60%,100%{opacity:.35}}
+@keyframes lp{0%,71.9%{opacity:.35}72%,89.9%{opacity:1}90%,100%{opacity:.35}}
+@keyframes sw{from{transform:rotate(24deg)}to{transform:rotate(-24deg)}}
+@keyframes ty{to{transform:translateY(1.2px)}}
+@keyframes blink{50%{opacity:.15}}
+@keyframes ph{0%,42%{transform:translateX(0)}60%,100%{transform:translateX(13px)}}
+@keyframes hr{0%,73%{opacity:0;transform:translateY(4px)}77%{opacity:1}89%{opacity:0;transform:translateY(-10px)}100%{opacity:0}}
+@keyframes hr2{0%,77%{opacity:0;transform:translateY(4px)}81%{opacity:1}90%{opacity:0;transform:translateY(-9px)}100%{opacity:0}}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(20px,3vw,40px);pointer-events:auto;color:var(--wht);transition:color .3s}
+.onlight .bar,.onlight .nav{color:#111318}
+.onlight .prog{background:rgba(17,19,24,.2)}.onlight .prog i{background:#111318}
+.logo{font-size:22px;text-decoration:none}
+.tabs-top{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.tabs-top button{font:inherit;font-size:14px;font-weight:600;color:inherit;background:none;border:0;padding:6px 8px;cursor:pointer;opacity:.72;border-bottom:2px solid transparent;min-height:36px;transition:opacity .2s}
+.tabs-top button:hover{opacity:1}
+.tabs-top button[aria-current=true]{opacity:1;font-weight:800;border-color:currentColor}
+/* cover */
+#cover{padding:0;justify-content:flex-end}
+.hero{position:absolute;inset:0;overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;transform:scale(1.25);filter:blur(28px) saturate(.6) brightness(.45)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,18,32,.3) 0%,rgba(12,18,32,.55) 60%,rgba(10,10,11,.95) 100%)}
+.cv-in{position:relative;padding:0 clamp(20px,3vw,40px) clamp(84px,9vh,110px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,4vw,64px);align-items:end}
+.pcard{width:min(30vw,calc((100svh - 220px) * .7));aspect-ratio:3/4.3;border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.pcard img{object-position:50% 62%;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.mark{position:absolute;top:106px;left:clamp(20px,3vw,40px);right:clamp(20px,3vw,40px);font-size:clamp(64px,15.5vw,250px);color:var(--wht);opacity:.96}
+.hi{font-size:clamp(36px,5vw,76px);font-weight:400;letter-spacing:-.03em;line-height:1.02}
+.hi b{font-weight:700}
+.sub{font-size:clamp(17px,1.35vw,20px);max-width:40ch;margin-top:16px;color:#d9dbe0}
+.now{background:rgba(244,244,242,.1);backdrop-filter:blur(14px);border:1px solid rgba(244,244,242,.18);border-radius:16px;padding:12px 12px 12px 16px;display:flex;align-items:center;gap:16px;max-width:440px}
+.now small{display:block;font-size:13px;color:var(--mutd)}
+.now b{font-weight:600;font-size:15px;line-height:1.3;display:block}
+/* about */
+.ab-grid{display:grid;grid-template-columns:minmax(0,1.1fr) 1px minmax(0,1fr) minmax(0,.62fr);gap:clamp(16px,2.2vw,32px);margin-top:clamp(20px,3.5vh,40px);align-items:stretch}
+.dash{border-left:1.5px dashed #9ea3ad}
+.ab-grid .card{aspect-ratio:4/5;max-height:52vh;height:100%}
+.ab-grid .card.p2{aspect-ratio:3/4.4}
+.skills{list-style:none;margin:0;padding:0;border-top:1px solid #b9bdc5}
+.skills li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #b9bdc5;font-size:17px;font-weight:500;cursor:default;transition:padding .3s}
+.skills li span{font-weight:400;color:var(--mutl);font-size:14px;text-align:right}
+.skills li:hover{padding-left:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chip{border:1px solid currentColor;border-radius:999px;padding:5px 12px;font-size:13px;white-space:nowrap}
+.peek{position:fixed;width:200px;aspect-ratio:3/4;border-radius:14px;overflow:hidden;pointer-events:none;z-index:15;opacity:0;transform:translate(-50%,-60%) scale(.85);transition:opacity .25s,transform .35s cubic-bezier(.2,.7,.2,1);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.peek.on{opacity:1;transform:translate(-50%,-60%) scale(1)}
+.peek img{width:100%;height:100%;object-fit:cover}
+/* accounts */
+.acc-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:clamp(18px,3vh,32px)}
+.acc{border:1px solid rgba(244,244,242,.16);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px;transition:background .3s,border-color .3s}
+.acc:hover{background:rgba(244,244,242,.05);border-color:rgba(244,244,242,.4)}
+.acc h3{font-size:19px;font-weight:600;overflow-wrap:anywhere}
+.acc .t{font-size:13px;color:var(--mutd)}
+.acc .k{display:flex;gap:16px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.acc .k div{font-size:12.5px;color:var(--mutd)}
+.acc .k b{display:block;color:var(--wht);font-size:20px;font-family:Archivo,Arial,sans-serif;font-stretch:112%}
+.acc.me{background:var(--wht);color:var(--blk);border-color:var(--wht)}
+.acc.me .t,.acc.me .k div{color:var(--mutl)}
+.acc.me .k b{color:var(--blk)}
+.acc-low{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,.55fr) minmax(0,1.6fr);gap:10px;margin-top:10px}
+.acc-low .card{aspect-ratio:3/3.6}
+.acc-low .card img{object-position:top}
+.stock{border:1px solid rgba(244,244,242,.16);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.stock h3{font-size:clamp(20px,1.8vw,26px);font-weight:600;letter-spacing:-.01em}
+.stock h3 b{color:var(--ora)}
+.str{display:grid;grid-template-columns:minmax(8em,1fr) minmax(0,1.4fr) auto;gap:14px;align-items:center;font-size:14px;padding-top:9px;border-top:1px solid rgba(244,244,242,.12)}
+.str .tr{height:6px;background:rgba(244,244,242,.1);border-radius:9px;overflow:hidden}
+.str .tr i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#8d939e,#f4f4f2);transform-origin:left;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.str .tr i.low{background:linear-gradient(90deg,#b5481d,var(--ora))}
+.str .v{text-align:right;white-space:nowrap;color:var(--mutd);font-variant-numeric:tabular-nums}
+.str .v b{color:var(--wht);font-size:16px}
+.legend{font-size:12.5px;color:var(--mutd)}
+/* system */
+.sys{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,3vw,44px);margin-top:clamp(18px,3vh,32px);align-items:start}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.step{background:#f4f5f7;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.step h3{font-size:17px;font-weight:600}
+.step p{font-size:14.5px;color:var(--mutl);line-height:1.45}
+.step .f{color:#111318;font-size:13.5px}
+.step .f b{color:#d24f12}
+.step.ai{background:#111318;color:var(--wht)}
+.step.ai p{color:#c9ccd3}
+.step.ai .soon{align-self:flex-start;font-size:12px;font-weight:600;background:var(--ora);color:#160a03;padding:3px 9px;border-radius:999px}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.shots .big{grid-column:1/-1;aspect-ratio:16/7.6}
+.shots .card img{object-position:top}
+.shots .sm{aspect-ratio:16/7.4}
+.note{font-size:13px;color:var(--mutl);margin-top:8px}
+/* results */
+.res{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.62fr);gap:clamp(18px,3vw,44px);align-items:start;margin-top:clamp(18px,3vh,32px)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(244,244,242,.2)}
+.num{padding:16px 14px 16px 0;border-right:1px solid rgba(244,244,242,.12)}
+.num+.num{padding-left:14px}
+.num:last-child{border-right:0}
+.num b{display:block;font-family:Archivo,Arial,sans-serif;font-stretch:100%;font-weight:800;font-size:clamp(26px,2.3vw,40px);line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#ffffff 20%,#9aa0aa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.num:first-child b{background:none;color:var(--ora)}
+.num span{display:block;font-size:13.5px;color:var(--mutd);margin-top:8px;line-height:1.35}
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.thumbs .card{aspect-ratio:4/3.6}
+.thumbs .card img{object-position:top}
+.res .tall{aspect-ratio:9/12;max-height:calc(100svh - 360px)}
+/* work */
+.brands{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px clamp(16px,2.2vw,34px);margin-top:clamp(16px,2.6vh,28px);padding:14px 0;border-top:1px solid rgba(244,244,242,.16);border-bottom:1px solid rgba(244,244,242,.16)}
+.bl{font-size:13px;color:var(--mutd);flex-basis:100%}
+.br{font-size:clamp(20px,2.1vw,32px);color:#c9ccd3;transition:color .25s;white-space:nowrap}
+.br:hover{color:var(--ora)}
+.br.sm{font-size:14px;color:var(--mutd)}
+.wk{margin-top:clamp(14px,2.4vh,26px)!important}
+.wk{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.85fr);gap:clamp(18px,3vw,44px);margin-top:clamp(18px,3vh,32px);align-items:start}
+.ftabs{display:flex;gap:18px;margin-bottom:12px}
+.ftabs button{font:inherit;font-size:15px;background:none;border:0;color:var(--mutd);padding:6px 0;border-bottom:1.5px solid transparent;cursor:pointer;min-height:40px}
+.ftabs button[aria-pressed=true]{color:var(--ora);border-color:var(--ora)}
+.wl{border-top:1px solid rgba(244,244,242,.16);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+.work{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 4px;border-bottom:1px solid rgba(244,244,242,.16);text-decoration:none;color:inherit;font:inherit;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;cursor:pointer;transition:padding .3s,background .3s}
+.work:hover{padding-left:14px;background:rgba(244,244,242,.04)}
+.work .n{font-family:Archivo,Arial,sans-serif;font-stretch:125%;font-weight:800;font-size:15px;color:var(--mutd);width:2.4em}
+.work .tt{font-size:17px;font-weight:500}
+.work .s{display:block;font-size:13px;color:var(--mutd)}
+.work .g{font-size:14px;color:var(--ora);white-space:nowrap}
+.hint{font-size:13.5px;color:var(--mutd);margin-top:12px;max-width:60ch}
+.cta{background:linear-gradient(160deg,#1b2336,#0d1322 60%);border:1px solid rgba(244,244,242,.14);border-radius:22px;padding:clamp(20px,2.2vw,30px);display:flex;flex-direction:column;gap:14px}
+.cta h2{font-size:clamp(30px,3vw,46px)}
+.cta p{color:#c9ccd3}
+.cl{display:grid;gap:8px}
+.cl a,.cl button{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;text-decoration:none;font:inherit;font-weight:500;border:1px solid rgba(244,244,242,.2);background:transparent;color:inherit;cursor:pointer;min-height:52px;transition:background .25s,color .25s}
+.cl a:hover,.cl button:hover{background:var(--wht);color:var(--blk)}
+.cl .wa{background:var(--ora);border-color:var(--ora);color:#160a03}
+.cl small{font-size:13px;opacity:.75;white-space:nowrap}
+/* chrome */
+.nav{position:fixed;right:clamp(20px,3vw,40px);bottom:20px;display:flex;align-items:center;gap:12px;z-index:10;color:var(--wht);transition:color .3s}
+.nav button{width:46px;height:46px;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit;font-size:18px;cursor:pointer}
+.count{font-size:14px;font-variant-numeric:tabular-nums;min-width:3.5em;text-align:center}
+.prog{position:fixed;left:clamp(20px,3vw,40px);bottom:42px;width:min(240px,30vw);height:2px;background:rgba(255,255,255,.25);z-index:10}
+.prog i{display:block;height:100%;background:#fff;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.cur{position:fixed;left:0;top:0;width:12px;height:12px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:30;transform:translate(-50%,-50%);transition:width .25s,height .25s;display:grid;place-items:center;font-size:12px;font-weight:600;color:#000;opacity:0}
+.cur.on{opacity:1}
+.cur.big{width:74px;height:74px}
+dialog{border:0;padding:0;background:transparent;max-width:min(92vw,1100px);max-height:92svh;color:var(--wht)}
+dialog::backdrop{background:rgba(6,8,14,.88);backdrop-filter:blur(6px)}
+.lb{display:flex;flex-direction:column;align-items:center;gap:12px}
+.lb img{max-height:80svh;width:auto;border-radius:16px}
+.lb p{font-size:15px;text-align:center;max-width:60ch;color:#c9ccd3}
+.x{position:fixed;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:var(--wht);color:var(--blk);font-size:22px;cursor:pointer}
+.qr{background:var(--sil);color:#111318;border-radius:22px;padding:26px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;max-width:640px}
+.qr #qr{background:#fff;padding:12px;border-radius:14px;width:204px;height:204px}
+.qr h3{font-size:24px;font-weight:700;margin-bottom:8px}
+.qr p{color:var(--mutl);margin-bottom:16px}
+.toast{position:fixed;top:44px;left:50%;transform:translateX(-50%);background:var(--wht);color:var(--blk);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:25}
+.toast.on{opacity:1}
+@media(hover:none){.cur,.peek{display:none}}
+@media(prefers-reduced-motion:reduce){.go .w{animation:none}.ticker *{animation:none!important}.hero img,.card img,.str .tr i{transition:none}}
+@media(max-width:1100px){.wl{grid-template-columns:minmax(0,1fr)}.ab-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.dash,.ab-grid .p2{display:none}.acc-row{grid-template-columns:repeat(2,minmax(0,1fr))}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.num:nth-child(2){border-right:0}.num:nth-child(3){padding-left:0}.num:nth-child(n+3){border-top:1px solid rgba(244,244,242,.12)}}
+@media(max-width:820px){
+ body{overflow:auto}
+ html,body{height:auto}
+ html{scroll-padding-top:44px}
+ .top{position:sticky}
+ .bar{display:none}
+ .deck{display:block;height:auto;overflow:visible}
+ .slide{height:auto;overflow:visible;padding:48px 16px 56px}
+ .stmt{font-size:clamp(22px,6.2vw,28px)}
+ #cover{min-height:0;padding:0}
+ .mark{position:relative;top:auto;left:auto;right:auto;padding:22px 16px 0;font-size:clamp(60px,19vw,110px)}
+ .cv-in{grid-template-columns:minmax(0,1fr);padding:18px 16px 44px;gap:22px}
+ .pcard{width:100%;aspect-ratio:4/4.4;order:-1}
+ .hi{font-size:clamp(34px,10vw,48px)}
+ .now{max-width:none;flex-wrap:wrap}
+ .now .btn{width:100%;justify-content:center}
+ .ab-grid,.acc-low,.sys,.res,.wk{grid-template-columns:minmax(0,1fr)}
+ .ab-grid .card{max-height:none;aspect-ratio:4/4.2}
+ .acc-low{grid-template-columns:repeat(2,minmax(0,1fr))}.acc-low .stock{grid-column:1/-1;order:-1}
+ .shots{grid-template-columns:minmax(0,1fr)}.shots .big,.shots .sm{aspect-ratio:16/10}
+ .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .res .tall{max-height:none;aspect-ratio:4/4.6}
+ .brands .br{font-size:22px}
+ .nav,.prog,.tabs-top,.cur,.peek{display:none}
+ .qr{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+ .x{top:12px;right:12px}
+}
+@media(max-width:520px){.acc-row,.steps{grid-template-columns:minmax(0,1fr)}.num{padding:14px 10px 14px 0!important;border-top:1px solid rgba(244,244,242,.12)}.num:nth-child(even){padding-left:12px!important;border-right:0}.num b{font-size:30px}.thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}.str{grid-template-columns:minmax(0,1fr) auto}.str .tr{grid-column:1/-1;order:3}.skills li{flex-direction:column;gap:0}.skills li span{text-align:left}}
+</style>
+</head>
+<body>
+<div class="top">
+ <div class="ticker" role="img" aria-label="Animasi stickman: shooting konten, lalu editing, lalu posting">
+  <svg id="story" height="44" width="100%"></svg>
+ </div>
+ <div class="bar">
+  <a class="logo wide" href="#cover">Naufal</a>
+  <nav class="tabs-top" id="tabs" aria-label="Slide"></nav>
+ </div>
+</div>
+
+<main class="deck" id="deck">
+
+<section class="slide" id="cover" aria-label="Kenalan">
+ <div class="hero"><img src="img/cover.jpg" alt=""></div>
+ <h1 class="mark wide" aria-hidden="true">Naufal</h1>
+ <div class="cv-in">
+  <div>
+   <p class="hi" data-words>Hi, kenalin, <b>gw Naufal.</b></p>
+   <p class="sub">Content creator lifestyle &amp; fashion, sekaligus Analyst Affiliate Manager. Udah ribuan konten gw bikin, dan tujuannya selalu sama: bukan cuma rame, tapi bikin orang checkout.</p>
+   <div class="now" style="margin-top:24px">
+    <div><small>Sekarang</small><b>Analyst Affiliate Manager, CV. Indonesia Lebih Ganteng</b></div>
+    <button class="btn or" type="button" data-next data-c="Next">Kenalan →</button>
+   </div>
+  </div>
+  <button class="card pcard" data-full="img/cover.jpg" data-cap="Outfit shot di pinggir pantai." data-c="Lihat"><img id="pimg" src="img/cover.jpg" alt="Naufal berjalan di jalan tepi pantai dengan kemeja hitam dan celana putih"></button>
+ </div>
+</section>
+
+<section class="slide light" id="tentang" aria-label="Tentang gw">
+ <div class="wrap">
+  <p class="lbl">Tentang gw</p>
+  <p class="stmt" data-words>Gw lulusan <b>Sistem Informasi Telkom University</b> yang mulai ngonten di <b>2023</b>, dan sampai sekarang udah bikin <b>ribuan konten</b>. Gw megang <b>4 akun</b>, ngeriset <b>100+ produk tiap minggu</b>, dan ngerjain semuanya dari ide sampai <b>checkout</b>.</p>
+  <div class="ab-grid">
+   <button class="card" data-full="img/forest.jpg" data-cap="Outdoor look." data-c="Lihat"><img src="img/forest.jpg" alt="Naufal tersenyum di jalur hutan dengan outfit hitam dan chest bag"></button>
+   <div class="dash"></div>
+   <div>
+    <p class="mut" style="font-size:15px;margin-bottom:14px">Yang gw kerjain. Arahin kursor ke tiap baris.</p>
+    <ul class="skills" id="skills">
+     <li data-img="img/stat-4m.jpg">Short video &amp; Reels <span>konsep, shooting, editing</span></li>
+     <li data-img="img/live-gmv.jpg">Affiliate &amp; live selling <span>keranjang kuning, Shopee, live</span></li>
+     <li data-img="img/riset.jpg">Riset &amp; content plan <span>100+ produk per minggu</span></li>
+     <li data-img="img/inv-dash.jpg">Sistem inventory <span>stok sampel rapi, workflow lancar</span></li>
+     <li data-img="img/ig-profile.jpg">Campaign &amp; carousel <span>endorsement brand</span></li>
+     <li data-img="img/court.jpg">Model <span>fashion, lifestyle, grooming</span></li>
+    </ul>
+    <div class="chips"><span class="chip">TikTok Affiliate</span><span class="chip">Shopee Affiliate</span><span class="chip">Instagram Reels</span></div>
+   </div>
+   <button class="card p2" data-full="img/studio.jpg" data-cap="Di kantor TikTok Shop × Tokopedia." data-c="Lihat"><img src="img/studio.jpg" alt="Naufal berpose duduk di depan logo TikTok Shop Tokopedia"></button>
+  </div>
+ </div>
+</section>
+
+<section class="slide midn" id="akun" aria-label="Akun">
+ <div class="wrap">
+  <p class="lbl">Akun yang gw pegang</p>
+  <p class="stmt" data-words>Empat akun, satu sistem. Total <b class="o" id="stTot">1.198 video</b> udah tayang, dan <b id="stToday">48</b> di antaranya tayang hari ini.</p>
+  <div class="acc-row">
+   <div class="acc me"><span class="t">Akun utama · Affiliate</span><h3>@mnfaal_</h3><div class="k"><div><b>22,3K</b>followers TikTok</div><div><b>748,9K</b>likes</div><div><b>3.141</b>followers IG</div></div></div>
+   <div class="acc"><span class="t">Affiliate · Grooming</span><h3>@mnfaal_grooming</h3><p class="mut" style="font-size:14px">Konten affiliate produk grooming cowok.</p></div>
+   <div class="acc"><span class="t">Affiliate</span><h3>@lebihcakep.marco</h3><p class="mut" style="font-size:14px">Konten affiliate fashion dan lifestyle.</p></div>
+   <div class="acc"><span class="t">Personal branding</span><h3>@marcoput</h3><p class="mut" style="font-size:14px">Dari konsep sampai upload.</p></div>
+  </div>
+  <div class="acc-low">
+   <button class="card" data-full="img/tt-profile.jpg" data-cap="Profil TikTok @mnfaal_: 22,3K followers, 748,9K likes." data-c="Lihat"><img src="img/tt-profile.jpg" alt="Screenshot profil TikTok @mnfaal_"></button>
+   <button class="card" data-full="img/ig-profile.jpg" data-cap="Profil Instagram @mnfaal_: 3.141 followers." data-c="Lihat"><img src="img/ig-profile.jpg" alt="Screenshot profil Instagram @mnfaal_"></button>
+   <div class="stock">
+    <h3>Stok konten, <b>9 Des 2026</b></h3>
+    <div id="strows"></div>
+    <p class="legend">Bar = video sudah tayang. Oranye = stok di bawah 6 hari, perlu restock.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide light" id="sistem" aria-label="Di balik layar">
+ <div class="wrap">
+  <p class="lbl">Di balik layar</p>
+  <p class="stmt" data-words>Konten yang laku itu nggak kebetulan. Semuanya dimulai dari <b>riset</b>, <b>stok yang rapi</b>, dan <b>jadwal yang jalan.</b></p>
+  <div class="sys">
+   <div class="steps">
+    <div class="step"><h3>Riset produk</h3><p>Ratusan produk potensial gw kurasi tiap minggu dari data Kalodata, lalu disaring jadi shortlist yang wajib dikonten.</p><p class="f"><b>112</b> produk · <b>11</b> niche · <b>49</b> shortlist</p></div>
+    <div class="step"><h3>Sistem inventory</h3><p>Dashboard yang gw bangun sendiri buat sampel affiliate. Tiap barang kecatat dari paket datang sampai beres dikonten.</p><p class="f"><b>392</b> SKU · package → unbox → input → done</p></div>
+    <div class="step"><h3>Content plan</h3><p>Shortlist dan stok yang siap shooting gw jadiin jadwal upload per akun, lengkap dengan alarm restock.</p></div>
+    <div class="step ai"><span class="soon">Lagi dikembangin</span><h3>AI video</h3><p>Editing konten pakai AI dan video affiliate berbasis AI, biar produksi makin cepet tanpa turun kualitas.</p></div>
+   </div>
+   <div>
+    <div class="shots">
+     <button class="card big" data-full="img/riset.jpg" data-cap="Dashboard riset produk affiliate TikTok Shop, Desember 2026." data-c="Lihat"><img src="img/riset.jpg" alt="Dashboard riset produk: 112 produk dikurasi di 11 niche, grafik produk per niche dan grafik growth vs komisi"></button>
+     <button class="card sm" data-full="img/inv-dash.jpg" data-cap="Dashboard Inventory Wardrobe. Nilai stok disensor." data-c="Lihat"><img src="img/inv-dash.jpg" alt="Dashboard inventory dengan total SKU, antrian shooting, tier high dan produk trending"></button>
+     <button class="card sm" data-full="img/inv-table.jpg" data-cap="Katalog barang. Nama produk, brand dan harga disensor." data-c="Lihat"><img src="img/inv-table.jpg" alt="Tabel katalog inventory dengan kolom produk, qty, harga, tier dan status shooting, sebagian disensor"></button>
+    </div>
+    <p class="note">Nama produk, brand, harga dan nilai stok sengaja disensor.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide black" id="hasil" aria-label="Achievement">
+ <div class="wrap">
+  <p class="lbl">Achievement 2026</p>
+  <p class="stmt" data-words>Sampai 2026 ini, konten gw udah nembus <b class="o">ratusan juta GMV tiap bulan.</b> Satu sesi live tembus hampir <b>Rp50 juta dalam 3 jam</b>, dan satu video ditonton <b>4,2 juta kali.</b></p>
+  <div class="res">
+   <div>
+    <div class="nums">
+     <div class="num"><b data-to="100" data-pre="Rp" data-suf=" jt+">Rp100 jt+</b><span>GMV per bulan dari video affiliate</span></div>
+     <div class="num"><b data-to="50" data-pre="±Rp" data-suf=" jt">±Rp50 jt</b><span>GMV satu sesi live, 3 jam</span></div>
+     <div class="num"><b data-to="4.2" data-dec="1" data-suf=" jt">4,2 jt</b><span>views satu video, 814 followers baru</span></div>
+     <div class="num"><b data-to="790" data-suf=" rb">790 rb</b><span>views satu video di Jan 2026</span></div>
+    </div>
+    <div class="thumbs">
+     <button class="card" data-full="img/stat-4m.jpg" data-cap="TikTok Studio: 4,2 jt views, 32K likes, 2.420 shares." data-c="Lihat"><img src="img/stat-4m.jpg" alt="Screenshot analytics TikTok 4,2 juta views"></button>
+     <button class="card" data-full="img/stat-790k.jpg" data-cap="TikTok Studio: 790K views, 182 followers baru." data-c="Lihat"><img src="img/stat-790k.jpg" alt="Screenshot analytics TikTok 790 ribu views"></button>
+     <button class="card" data-full="img/matchmaking.jpg" data-cap="Menswear Creator Matchmaking, TikTok Shop by Tokopedia." data-c="Lihat"><img src="img/matchmaking.jpg" alt="Naufal bersama creator lain di acara Menswear Creator Matchmaking TikTok Shop"></button>
+     <button class="card" data-full="img/tts-office.jpg" data-cap="Bareng creator lain di kantor TikTok Shop." data-c="Lihat"><img src="img/tts-office.jpg" alt="Naufal bersama empat orang di kantor TikTok Shop"></button>
+    </div>
+   </div>
+   <button class="card tall" data-full="img/live-gmv.jpg" data-cap="Habis live affiliate bareng EMBA Group, hasil GMV di layar laptop." data-c="Lihat">
+    <img src="img/live-gmv.jpg" alt="Naufal memegang laptop berisi hasil GMV live bersama tim EMBA Group">
+    <span class="cap">Live bareng EMBA Group, hampir Rp50 jt dalam 3 jam.</span>
+   </button>
+  </div>
+ </div>
+</section>
+
+<section class="slide midn" id="karya" aria-label="Karya dan kontak">
+ <div class="wrap">
+  <p class="lbl">Karya pilihan</p>
+  <p class="stmt" data-words>Udah dipercaya brand gede sampai UMKM. Tapi nggak usah percaya kata-kata gw, <b class="o">tonton sendiri.</b></p>
+  <div class="brands" aria-label="Brand yang pernah kerja bareng">
+   <span class="bl">Pernah kerja bareng</span>
+   <span class="br wide">Armani</span><span class="br wide">Kahf</span><span class="br wide">AXE</span><span class="br wide">Rexona</span><span class="br wide">Gatsby</span><span class="br wide">Glad2Glow</span><span class="br wide">Wood</span><span class="br sm">+ brand UMKM fashion &amp; lainnya</span>
+  </div>
+  <div class="wk">
+   <div>
+    <div class="ftabs" role="group" aria-label="Filter karya">
+     <button type="button" data-f="all" aria-pressed="true">Semua</button>
+     <button type="button" data-f="end" aria-pressed="false">Endorsement</button>
+     <button type="button" data-f="aff" aria-pressed="false">Affiliate</button>
+    </div>
+    <div class="wl" id="list"></div>
+    <p class="hint">Video affiliate paling pas ditonton di aplikasi TikTok, soalnya keranjang kuning sering nggak muncul di browser laptop. Klik, terus scan QR-nya pakai HP.</p>
+   </div>
+   <aside class="cta">
+    <h2 class="wide">Yuk, kerja bareng.</h2>
+    <p>Buka untuk endorsement, campaign brand, affiliate, live selling, dan job model. Chat aja langsung, gw fast respon.</p>
+    <div class="cl">
+     <a class="wa" id="wa" href="https://wa.me/62881080594434" target="_blank" rel="noopener" data-c="Chat"><span>WhatsApp</span><small>0881 0805 94434 ↗</small></a>
+     <a href="https://ig.me/m/mnfaal_" target="_blank" rel="noopener" data-c="DM"><span>DM Instagram</span><small>@mnfaal_ ↗</small></a>
+     <a href="https://www.tiktok.com/@mnfaal_" target="_blank" rel="noopener" data-c="Buka"><span>TikTok</span><small>@mnfaal_ ↗</small></a>
+     <button type="button" id="copyn"><span>Salin nomor WhatsApp</span><small>0881080594434</small></button>
+    </div>
+   </aside>
+  </div>
+ </div>
+</section>
+</main>
+
+<div class="prog" aria-hidden="true"><i id="prog"></i></div>
+<div class="nav"><button type="button" id="prev" aria-label="Slide sebelumnya">←</button><span class="count" id="count">1 / 6</span><button type="button" id="next" aria-label="Slide berikutnya">→</button></div>
+<div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
+<div class="cur" id="cur" aria-hidden="true"></div>
+<dialog id="lb"><button class="x" data-close aria-label="Tutup">×</button><div class="lb"><img id="lbimg" alt=""><p id="lbcap"></p></div></dialog>
+<dialog id="qd"><button class="x" data-close aria-label="Tutup">×</button><div class="qr"><div id="qr"></div><div><h3 id="qt">Tonton di HP</h3><p>Scan pakai kamera HP biar videonya kebuka di aplikasi TikTok, lengkap sama keranjang kuningnya.</p><a class="btn or" id="qa" href="#" target="_blank" rel="noopener">Buka di browser ↗</a></div></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const mobile=()=>matchMedia('(max-width:820px)').matches;
+const works=[
+ {k:'end',t:'Endorsement reel',s:'Instagram Reels',u:'https://www.instagram.com/reel/DapmmZ2xlwI/'},
+ {k:'end',t:'Endorsement reel',s:'Instagram Reels',u:'https://www.instagram.com/reel/DgAB8VqxnVq/'},
+ {k:'end',t:'Endorsement reel',s:'Instagram Reels',u:'https://www.instagram.com/reel/DIvyNE8B7Ui/'},
+ {k:'end',t:'Endorsement post',s:'Instagram',u:'https://www.instagram.com/p/DRbA_PpgRqq/'},
+ {k:'aff',t:'Video affiliate',s:'TikTok, keranjang kuning',u:'https://vt.tiktok.com/ZSGJYd89Y/'},
+ {k:'aff',t:'Video affiliate',s:'TikTok, keranjang kuning',u:'https://vt.tiktok.com/ZSGJYrXC2/'},
+ {k:'aff',t:'Video affiliate',s:'TikTok, keranjang kuning',u:'https://vt.tiktok.com/ZSGJY49TB/'}
+];
+const stock=[
+ {a:'mnfaal_',live:562,today:16,ready:48,sched:44,days:3.7},
+ {a:'mnfaal_grooming',live:201,today:5,ready:114,sched:20,days:5.4},
+ {a:'lebihcakep',live:252,today:11,ready:91,sched:29,days:6.0},
+ {a:'facebook',live:183,today:16,ready:101,sched:44,days:9.7}
+];
+const buildStory=()=>{const m=innerWidth<820,W=m?390:1240,[f,e,p]=m?[22,148,284]:[232,600,965];
+ const sv=$('#story');sv.setAttribute('viewBox',`0 0 ${W} 44`);sv.setAttribute('preserveAspectRatio','xMidYMid meet');
+ sv.innerHTML=`<line class="gr" x1="0" y1="38.5" x2="${W}" y2="38.5"/>
+ <g class="ln">
+  <g transform="translate(${f} 0)"><line x1="20" y1="22" x2="13" y2="38"/><line x1="20" y1="22" x2="27" y2="38"/><line x1="20" y1="22" x2="20" y2="38"/><rect class="scr" x="15" y="10" width="10" height="13" rx="1.5"/><circle class="rec" cx="29" cy="9" r="2"/><text class="lab l1" x="40" y="27">Shooting</text></g>
+  <g transform="translate(${e} 0)"><line x1="4" y1="25" x2="40" y2="25"/><line x1="36" y1="25" x2="36" y2="38"/><rect class="scr" x="14" y="11" width="20" height="13" rx="1.5"/><rect class="clip c1" x="16" y="18" width="6" height="2.5"/><rect class="clip c2" x="23" y="18" width="8" height="2.5"/><rect class="clip c1" x="16" y="14.5" width="9" height="2.5"/><line class="ph" x1="17" y1="13" x2="17" y2="22"/><text class="lab l2" x="48" y="27">Editing</text></g>
+  <g transform="translate(${p} 0)"><text class="lab l3" x="30" y="27">Posting</text></g>
+ </g>
+ <g transform="translate(${p} 0)"><path class="ht h1" d="M14 14c-1.6-2.4-5-1.2-4.2 1.4.5 1.6 4.2 4.1 4.2 4.1s3.7-2.5 4.2-4.1c.8-2.6-2.6-3.8-4.2-1.4z"/><path class="ht h2" d="M22 18c-1.3-2-4.1-1-3.4 1.1.4 1.3 3.4 3.3 3.4 3.3s3-2 3.4-3.3c.7-2.1-2.1-3.1-3.4-1.1z"/></g>
+ <g class="walker" style="--x0:-40px;--x1:${f}px;--x2:${e}px;--x3:${p}px;--x4:${W+40}px">
+  <g class="ln p-walk"><circle cx="0" cy="7" r="4"/><line x1="0" y1="11" x2="0" y2="24"/><line class="a1" x1="0" y1="15" x2="-5" y2="22"/><line class="a2" x1="0" y1="15" x2="5" y2="22"/><line class="g1" x1="0" y1="24" x2="-5" y2="37"/><line class="g2" x1="0" y1="24" x2="5" y2="37"/></g>
+  <g class="ln p-film"><circle cx="0" cy="7" r="4"/><line x1="0" y1="11" x2="0" y2="24"/><line x1="0" y1="15" x2="11" y2="12"/><line x1="0" y1="16" x2="11" y2="18"/><line x1="0" y1="24" x2="-4" y2="37"/><line x1="0" y1="24" x2="4" y2="37"/></g>
+  <g class="ln p-edit"><line x1="-5" y1="28" x2="4" y2="28"/><line x1="0" y1="28" x2="0" y2="38"/><circle cx="0" cy="9" r="4"/><line x1="0" y1="13" x2="0" y2="27"/><line x1="0" y1="27" x2="9" y2="27"/><line x1="9" y1="27" x2="9" y2="37"/><g class="type"><line x1="0" y1="17" x2="13" y2="23"/><line x1="0" y1="18" x2="11" y2="24"/></g></g>
+  <g class="ln p-post"><circle cx="0" cy="7" r="4"/><line x1="0" y1="11" x2="0" y2="24"/><line x1="0" y1="15" x2="8" y2="12"/><line x1="0" y1="15" x2="-4" y2="23"/><rect class="scr" x="7" y="5" width="7" height="11" rx="1.2"/><line x1="0" y1="24" x2="-4" y2="37"/><line x1="0" y1="24" x2="4" y2="37"/></g>
+ </g>`};
+let storyM=null;const fitStory=()=>{const m=innerWidth<820;if(m!==storyM){storyM=m;buildStory()}};
+fitStory();addEventListener('resize',fitStory);
+const fmt=n=>n.toLocaleString('id-ID');
+$('#stTot').textContent=fmt(stock.reduce((s,x)=>s+x.live,0))+' video';
+$('#stToday').textContent=stock.reduce((s,x)=>s+x.today,0);
+const mx=Math.max(...stock.map(x=>x.live));
+$('#strows').innerHTML=stock.map(x=>`<div class="str" title="Terjadwal ${x.sched} · stok ${String(x.days).replace('.',',')} hari"><span>${x.a}</span><span class="tr"><i class="${x.days<6?'low':''}" style="width:${x.live/mx*100}%"></i></span><span class="v"><b>${fmt(x.live)}</b> tayang · ${x.ready} siap · ${String(x.days).replace('.',',')} hr</span></div>`).join('');
+const ico='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+let filt='all';
+const row=(w,i,n)=>{const inn=`<span class="n">${String(n).padStart(2,'0')}</span><span><span class="tt">${w.t}</span><span class="s">${w.s}</span></span>`;return w.k==='end'?`<a class="work" href="${w.u}" target="_blank" rel="noopener" data-c="Tonton">${inn}<span class="g">Tonton ↗</span></a>`:`<button type="button" class="work" data-w="${i}" data-c="QR">${inn}<span class="g">${ico} Tonton / QR</span></button>`};
+const renderWorks=()=>{let n=0;$('#list').innerHTML=works.map((w,i)=>filt==='all'||w.k===filt?row(w,i,++n):'').join('')};
+renderWorks();
+$$('.ftabs button').forEach(b=>b.addEventListener('click',()=>{filt=b.dataset.f;$$('.ftabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderWorks()}));
+$('#wa').href='https://wa.me/62881080594434?text='+encodeURIComponent('Halo Naufal, saya lihat CV kamu dan mau ngobrolin kerja sama.');
+/* words */
+$$('[data-words]').forEach(el=>{let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}const s=document.createElement('span');s.className='w';s.style.setProperty('--i',i++);s.textContent=p;f.appendChild(s)});c.replaceWith(f)}else walk(c)})};walk(el)});
+/* deck */
+const slides=$$('.slide'),names=['Kenalan','Tentang','Akun','Sistem','Achievement','Kontak'];
+$('#tabs').innerHTML=slides.map((s,i)=>`<button type="button" data-i="${i}">${names[i]}</button>`).join('');
+let cur=0,counted=false;
+const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));slides[i].scrollIntoView({behavior:RM?'auto':'smooth',block:'start',inline:'start'})};
+const count=()=>{if(counted||RM)return;counted=true;$$('.num b').forEach(el=>{const to=+el.dataset.to,dec=+(el.dataset.dec||0),pre=el.dataset.pre||'',suf=el.dataset.suf||'',t0=performance.now();const st=t=>{const p=Math.min(1,(t-t0)/1200),e=1-(1-p)**3;el.textContent=pre+(to*e).toFixed(dec).replace('.',',')+suf;if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)})};
+const setCur=i=>{cur=i;$$('#tabs button').forEach((b,j)=>b.setAttribute('aria-current',j===i));$('#count').textContent=(i+1)+' / '+slides.length;$('#prog').style.width=((i+1)/slides.length*100)+'%';const s=slides[i];document.body.classList.toggle('onlight',s.classList.contains('light'));if(location.hash!=='#'+s.id)history.replaceState(null,'','#'+s.id);if(!RM){s.classList.remove('go');void s.offsetWidth;s.classList.add('go')}if(s.id==='hasil')count();if(s.id==='akun'&&!RM){$$('.str .tr i').forEach(b=>{b.style.transform='scaleX(0)';requestAnimationFrame(()=>requestAnimationFrame(()=>b.style.transform=''))})}};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&slides.indexOf(e.target)!==cur)setCur(slides.indexOf(e.target))}),{threshold:[.3,.55]});
+slides.forEach(s=>io.observe(s));
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+$$('[data-next]').forEach(b=>b.onclick=()=>go(1));
+addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||mobile())return;if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();go(cur+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}});
+const fromHash=()=>{const i=slides.findIndex(s=>'#'+s.id===location.hash);if(i>=0)slides[i].scrollIntoView({block:'start',inline:'start'})};
+addEventListener('hashchange',fromHash);requestAnimationFrame(fromHash);
+setCur(0);
+/* cursor, parallax, peek */
+const cu=$('#cur'),pk=$('#peek'),hero=$('#pimg');
+let mxp=0,myp=0,cx=0,cy=0;
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mxp=e.clientX;myp=e.clientY;cu.classList.add('on');const t=e.target.closest('[data-c],.card,a,button');cu.classList.toggle('big',!!(t&&t.dataset.c));cu.textContent=t&&t.dataset.c?t.dataset.c:'';pk.style.left=mxp+'px';pk.style.top=myp+'px';if(!RM&&cur===0){const dx=(mxp/innerWidth-.5)*-18,dy=(myp/innerHeight-.5)*-12;hero.style.transform=`translate(${dx}px,${dy}px) scale(1.1)`}});
+document.addEventListener('pointerleave',()=>cu.classList.remove('on'));
+const loop=()=>{cx+=(mxp-cx)*.25;cy+=(myp-cy)*.25;cu.style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%)`;requestAnimationFrame(loop)};
+if(!RM)loop();else addEventListener('pointermove',()=>{cu.style.transform=`translate(${mxp}px,${myp}px) translate(-50%,-50%)`});
+$$('#skills li').forEach(li=>{li.addEventListener('pointerenter',()=>{pk.querySelector('img').src=li.dataset.img;pk.classList.add('on')});li.addEventListener('pointerleave',()=>pk.classList.remove('on'))});
+/* dialogs */
+const lb=$('#lb'),qd=$('#qd');
+document.addEventListener('click',e=>{
+ const c=e.target.closest('.card');
+ if(c){$('#lbimg').src=c.dataset.full;$('#lbimg').alt=c.querySelector('img').alt;$('#lbcap').textContent=c.dataset.cap||'';lb.showModal();return}
+ const w=e.target.closest('button.work');
+ if(w){const it=works[+w.dataset.w],q=$('#qr');q.innerHTML='';if(window.QRCode)new QRCode(q,{text:it.u,width:180,height:180,colorDark:'#111318',colorLight:'#ffffff'});else q.textContent=it.u;$('#qa').href=it.u;qd.showModal();return}
+ if(e.target.closest('[data-close]')||e.target.tagName==='DIALOG')e.target.closest('dialog').close();
+});
+const toast=$('#toast');
+$('#copyn').onclick=async()=>{try{await navigator.clipboard.writeText('0881080594434');toast.textContent='Nomor WhatsApp disalin'}catch(err){toast.textContent='WhatsApp: 0881080594434'}toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),1800)};
+}
+</script>
+</body>
+</html>
